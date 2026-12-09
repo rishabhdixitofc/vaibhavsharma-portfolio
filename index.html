@@ -23,7 +23,7 @@ h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--fg)}
 .row p{color:var(--mut);line-height:1.7;max-width:520px}.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 .st{display:flex;gap:36px;justify-content:flex-end}.st div{font-size:.75rem;color:var(--mut);letter-spacing:.12em;text-transform:uppercase}.st b{display:block;font-family:Anton;font-weight:400;font-size:3rem;color:var(--fg);letter-spacing:0}
 .pl{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#ff5a1f55,transparent 55%),linear-gradient(135deg,#1b1b20,#08080a);border:1px solid var(--ln);margin-top:44px}
-.pl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pl video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
 .pl .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;cursor:pointer}
 .pl .in small{color:var(--ac);letter-spacing:.15em;font-size:.75rem}.pl .in h3{font-size:clamp(2rem,6vw,4.5rem);line-height:1}
 .pb{position:absolute;right:28px;bottom:28px;width:84px;height:84px;border-radius:50%;background:var(--ac);display:grid;place-items:center;color:#000;font-size:.8rem;font-weight:700;transition:.3s}.in:hover .pb{transform:scale(1.12)}
@@ -97,11 +97,11 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:
 <div class="btns"><a class="cta" href="mailto:vaibhavsharma291104@gmail.com?subject=Project%20enquiry">Start a project</a></div></section>
 <footer><span>Vaibhav Sharma — Video editor, motion graphics & 3D</span><span><a href="mailto:vaibhavsharma291104@gmail.com">Email</a><a href="#top">Back to top</a></span></footer>
 <script>
-var F=[["1-DwrHgfRA4DAT1HElW7qgG3GabzdhuAj","Nike Jordan","Product film","Motion","#c4411a"],["1F-WLIk573CBifLFe-hEGF3dCPa3pNZQp","Coca-Cola","Concept ad","Motion","#a3141f"],["1ysgjybA75XI_LbqswC2LDnyYySvQUxIx","iPhone Render","3D product visual","3D","#2c3e6b"],["1_igSTWdKj3iff7RBpGJ86gsUGi6wtWmy","iPhone 14 Pro","Basic ad edit","Video","#4a2c6b"],["13GDTZXIA0JzuVNIYP7s63guSKuM3hoZz","Laptop","Product ad","3D","#1f5a5a"],["18RH1YdhNQ18vB0ybq5IECkBJEG4Hme9h","Nivea","Skincare ad","Video","#1d4f9a"],["1DFuX8MysWsKPzLe5Q3c_kDitf3sGeZap","Orange","Brand ad","Motion","#c26a0a"],["1x7gFNkqZa6z5imRFSJkMqm7YlnOpBwLE","Sony Headphones","Product ad","3D","#3b3b45"]];
+var F=[["nike-jordan","Nike Jordan","Product film","Motion","#c4411a"],["coca-cola","Coca-Cola","Concept ad","Motion","#a3141f"],["iphone-render","iPhone Render","3D product visual","3D","#2c3e6b"],["iphone-14-pro","iPhone 14 Pro","Basic ad edit","Video","#4a2c6b"],["laptop","Laptop","Product ad","3D","#1f5a5a"],["nivea","Nivea","Skincare ad","Video","#1d4f9a"],["orange","Orange","Brand ad","Motion","#c26a0a"],["sony-headphones","Sony Headphones","Product ad","3D","#3b3b45"]];
 var $=function(i){return document.getElementById(i)};
-function emb(id){return '<iframe allow="autoplay;fullscreen" allowfullscreen src="https://drive.google.com/file/d/'+id+'/preview"></iframe>'}
-function cover(i,id){var f=F[i];return '<div class="in" onclick="play(\''+id+'\',this)" style="background:linear-gradient(160deg,'+f[4]+'aa,transparent 70%)"><small>FEATURED</small><h3 class="D">'+f[1]+'</h3><span style="color:var(--mut)">'+f[2]+'</span><div class="pb">PLAY</div></div>'}
-function play(id,el){el.parentNode.innerHTML=emb(id)}
+function emb(file){var src="videos/"+file+".mp4";return '<video controls playsinline preload="metadata" src="'+src+'">Your browser does not support video playback. <a href="'+src+'">Open this video</a></video>'}
+function cover(i,file){var f=F[i];return '<div class="in" onclick="play(\''+file+'\',this)" style="background:linear-gradient(160deg,'+f[4]+'aa,transparent 70%)"><small>FEATURED</small><h3 class="D">'+f[1]+'</h3><span style="color:var(--mut)">'+f[2]+'</span><div class="pb">PLAY</div></div>'}
+function play(file,el){el.parentNode.innerHTML=emb(file)}
 $("ft").innerHTML=cover(0,F[0][0]);
 var m="";for(var k=0;k<2;k++)["After Effects","Premiere Pro","Motion Graphics","Video Editing","3D","Product Films","Commercials","Indore, India"].forEach(function(t){m+=t+"<span>✦</span>"});$("mq").innerHTML=m;
 function show(f){var h="",n=0;F.forEach(function(v,i){if(f!="All"&&v[3]!=f)return;n++;h+='<div class="cd" style="--c:'+v[4]+'" onclick="pick('+i+')"><span class="n">0'+(i+1)+'</span><span class="t">'+v[3]+'</span><div class="p">▶</div><h3 class="D">'+v[1]+'</h3><p>'+v[2]+'</p><span class="y">2025</span></div>'});$("gd").innerHTML=h;$("cnt").textContent="0"+n+" films"}
